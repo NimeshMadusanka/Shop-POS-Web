@@ -24,7 +24,7 @@ import Loader from '../../components/loading-screen';
 import { useAuthContext } from 'src/auth/useAuthContext';
 import Iconify from '../../components/iconify';
 import { useOutlet } from 'src/contexts/OutletContext';
-import { OUTLETS, OUTLET_META, OutletId } from 'src/config/outlets';
+import { OUTLET_META, REPORT_OUTLETS, OutletId } from 'src/config/outlets';
 import AlignedGroupedTables from 'src/components/table/AlignedGroupedTables';
 import { groupByOutletAndBrand } from 'src/utils/groupByOutletAndBrand';
 // sections
@@ -97,7 +97,7 @@ export default function AnalyticsPage() {
   const [dataLoad, setDataLoad] = useState(false);
 
   const outletsToShow = useMemo<OutletId[]>(
-    () => (outletId === 'combined' ? [...OUTLETS] : [outletId as OutletId]),
+    () => (outletId === 'combined' ? [...REPORT_OUTLETS] : [outletId as OutletId]),
     [outletId]
   );
 

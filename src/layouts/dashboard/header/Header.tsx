@@ -17,6 +17,7 @@ import { useSettingsContext } from '../../../components/settings';
 import AccountPopover from './AccountPopover';
 import { useAuthContext } from '../../../auth/useAuthContext';
 import { useOutlet } from '../../../contexts/OutletContext';
+import { OUTLET_META, REPORT_OUTLETS } from '../../../config/outlets';
 // import LanguagePopover from './LanguagePopover';
 // import ContactsPopover from './ContactsPopover';
 // import NotificationsPopover from './NotificationsPopover';
@@ -68,8 +69,11 @@ export default function Header({ onOpenNav }: Props) {
             disabled={user?.role === 'cashier'}
           >
             {user?.role !== 'cashier' && <MenuItem value="combined">Combined</MenuItem>}
-            <MenuItem value="AHANGAMA">Ahangama</MenuItem>
-            <MenuItem value="ARUGAM_BAY">Arugam Bay</MenuItem>
+            {REPORT_OUTLETS.map((id) => (
+              <MenuItem key={id} value={id}>
+                {OUTLET_META[id].label}
+              </MenuItem>
+            ))}
           </Select>
         </FormControl>
         {/* <LanguagePopover />

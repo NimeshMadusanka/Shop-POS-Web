@@ -32,7 +32,7 @@ type FormValuesProps = {
   role: string;
   password: string;
   pin: string;
-  assignedOutletId?: 'AHANGAMA' | 'ARUGAM_BAY' | '';
+  assignedOutletId?: 'AHANGAMA' | 'HIRIKETIYA' | '';
   phoneNumber: string;
   emergencyPhoneNumber: string;
 };

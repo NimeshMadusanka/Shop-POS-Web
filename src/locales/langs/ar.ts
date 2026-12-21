@@ -7,7 +7,7 @@
 
 const ar = {
   outlet_a: 'Ahangama',
-  outlet_b: 'Arugam Bay',
+  outlet_b: 'Hiriketiya',
   outlet_required: 'المخرج مطلوب',
   outlet_scope_violation: 'غير مسموح بإجراء عبر المنافذ',
   combined_view: 'عرض مجمع',

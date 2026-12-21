@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 // @mui
-import { Box } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
+import { useOutlet } from '../../contexts/OutletContext';
+import { isClosedOutletId, isReportPath } from '../../config/outlets';
 // hooks
 import useResponsive from '../../hooks/useResponsive';
 // components
@@ -21,6 +23,23 @@ export default function DashboardLayout() {
   const isDesktop = useResponsive('up', 'lg');
 
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const { outletId } = useOutlet();
+  const closedShopBlocked = isClosedOutletId(outletId) && !isReportPath(pathname);
+
+  const page = closedShopBlocked ? (
+    <Container sx={{ py: 8 }}>
+      <Typography variant="h5" sx={{ mb: 1 }}>
+        Arugam Bay is closed
+      </Typography>
+      <Typography color="text.secondary">
+        Sales, stock, and other shop work are paused for Arugam Bay. Reports for this shop are still
+        available. Choose Ahangama or Hiriketiya to continue daily work.
+      </Typography>
+    </Container>
+  ) : (
+    <Outlet />
+  );
 
   const isNavHorizontal = themeLayout === 'horizontal';
 
@@ -44,7 +63,7 @@ export default function DashboardLayout() {
         {isDesktop ? <NavHorizontal /> : renderNavVertical}
 
         <Main>
-          <Outlet />
+          {page}
         </Main>
       </>
     );
@@ -64,7 +83,7 @@ export default function DashboardLayout() {
           {isDesktop ? <NavMini /> : renderNavVertical}
 
           <Main>
-            <Outlet />
+            {page}
           </Main>
         </Box>
       </>
@@ -84,7 +103,7 @@ export default function DashboardLayout() {
         {renderNavVertical}
 
         <Main>
-          <Outlet />
+          {page}
         </Main>
       </Box>
     </>

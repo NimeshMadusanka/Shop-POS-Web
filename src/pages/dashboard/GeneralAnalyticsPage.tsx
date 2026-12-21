@@ -129,7 +129,7 @@ export default function GeneralAnalyticsPage() {
     }
     try {
       const [items, payments] = await Promise.all([
-        getItemData(user.companyID, selectedBrand._id),
+        getItemData(user.companyID, selectedBrand._id, undefined, true),
         getPaymentData(user.companyID, outletId === 'combined' ? undefined : outletId),
       ]);
 

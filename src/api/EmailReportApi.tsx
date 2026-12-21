@@ -66,7 +66,7 @@ type ReportData = {
     totalMissing?: number;
     totalMissingAmount?: number;
   } | null;
-  scope?: 'combined' | 'AHANGAMA' | 'ARUGAM_BAY';
+  scope?: 'combined' | 'AHANGAMA' | 'HIRIKETIYA' | 'ARUGAM_BAY';
   lowStockItems?: Array<{
     itemName: string;
     brandName: string;

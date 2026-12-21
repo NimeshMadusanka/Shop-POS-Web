@@ -7,7 +7,7 @@ export type IUserSocialLink = {
   twitterLink: string;
 };
 
-export type OutletId = 'AHANGAMA' | 'ARUGAM_BAY';
+export type OutletId = 'AHANGAMA' | 'HIRIKETIYA' | 'ARUGAM_BAY';
 
 export type IUserProfileFollowers = {
   follower: number;
