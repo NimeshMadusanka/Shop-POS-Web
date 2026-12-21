@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { DEFAULT_OUTLET, isOutletId, OutletScope } from '../config/outlets';
+import { DEFAULT_OUTLET, isOpenOutletId, isOutletId, OutletScope } from '../config/outlets';
 
 type OutletContextValue = {
   outletId: OutletScope;
@@ -21,7 +21,7 @@ export function OutletProvider({ children, role, assignedOutletId }: Props) {
 
   useEffect(() => {
     if (role === 'cashier') {
-      const locked = isOutletId(assignedOutletId) ? assignedOutletId : DEFAULT_OUTLET;
+      const locked = isOpenOutletId(assignedOutletId) ? assignedOutletId : DEFAULT_OUTLET;
       setOutletIdState(locked);
       localStorage.setItem(STORAGE_KEY, locked);
       return;

@@ -9,7 +9,7 @@ type createUser = {
   emergencyPhoneNumber: string;
   role: string;
   itemSelect: string;
-  assignedOutletId?: 'AHANGAMA' | 'ARUGAM_BAY' | null;
+  assignedOutletId?: 'AHANGAMA' | 'HIRIKETIYA' | null;
 }
 
 type updateUser = Omit<createUser, 'itemSelect'> & {

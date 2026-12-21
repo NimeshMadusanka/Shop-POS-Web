@@ -386,7 +386,7 @@ export default function EmailReportPage() {
         reportFilter={reportFilter}
         isBrandFiltered={!!selectedBrand?._id}
         isCombinedOutlets={outletId === 'combined'}
-        activeOutletId={outletId === 'combined' ? undefined : (outletId as 'AHANGAMA' | 'ARUGAM_BAY')}
+        activeOutletId={outletId === 'combined' ? undefined : (outletId as 'AHANGAMA' | 'HIRIKETIYA' | 'ARUGAM_BAY')}
         selectedBrandId={selectedBrand?._id}
         paymentMethodTotals={previewPaymentTotals}
         onDownload={handleDownloadFromPreview}

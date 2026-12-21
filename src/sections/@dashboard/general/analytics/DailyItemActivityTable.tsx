@@ -10,7 +10,7 @@ import {
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import AlignedGroupedTables from 'src/components/table/AlignedGroupedTables';
-import { OUTLETS, OutletId } from 'src/config/outlets';
+import { REPORT_OUTLETS, OutletId } from 'src/config/outlets';
 import { groupByOutletAndBrand } from 'src/utils/groupByOutletAndBrand';
 
 // ----------------------------------------------------------------------
@@ -50,7 +50,7 @@ export default function DailyItemActivityTable({
   const [open, setOpen] = useState(true);
 
   const outletsToShow = useMemo<OutletId[]>(
-    () => (isCombinedOutlets ? [...OUTLETS] : [activeOutletId]),
+    () => (isCombinedOutlets ? [...REPORT_OUTLETS] : [activeOutletId]),
     [isCombinedOutlets, activeOutletId]
   );
 

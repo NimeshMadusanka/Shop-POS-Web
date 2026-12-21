@@ -4,7 +4,7 @@ import moment, { Moment } from 'moment';
 import { ReportData } from 'src/api/EmailReportApi';
 import { getLowStockStatus } from 'src/utils/groupLowStockByBrand';
 import { groupLowStockByOutletAndBrand } from 'src/utils/groupLowStockByOutletAndBrand';
-import { OUTLETS, OutletId } from 'src/config/outlets';
+import { REPORT_OUTLETS, OutletId } from 'src/config/outlets';
 import { DISCOUNT_LEGEND } from 'src/utils/discountCalc';
 
 export type ReportFilter = 'all' | 'provider-shop' | 'shop-client';
@@ -357,7 +357,7 @@ export async function generateDailyReportPdf({
     doc.setTextColor(0, 0, 0);
     currentY += 8;
     const lowStockOutlets: OutletId[] =
-      reportData.scope === 'combined' ? [...OUTLETS] : [(reportData.scope as OutletId) || 'AHANGAMA'];
+      reportData.scope === 'combined' ? [...REPORT_OUTLETS] : [(reportData.scope as OutletId) || 'AHANGAMA'];
 
     groupLowStockByOutletAndBrand(reportData.lowStockItems, lowStockOutlets).forEach(
       (section) => {

@@ -16,7 +16,7 @@ type CreatePayment = {
   billDiscountPercentage?: number;
   date?: string;
   companyID?: string;
-  outletId?: 'AHANGAMA' | 'ARUGAM_BAY';
+  outletId?: 'AHANGAMA' | 'HIRIKETIYA' | 'ARUGAM_BAY';
   commission?: boolean;
   commissionAmount?: number | string;
   specialNote?: string;

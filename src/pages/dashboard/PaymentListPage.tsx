@@ -158,7 +158,9 @@ export default function PaymentListPage() {
       console.log('Loading payment data for companyID:', companyID);
       const data = await getPaymentData(companyID);
       console.log('Payment data received:', data);
-      setTableData(Array.isArray(data) ? data : []);
+      setTableData(
+        Array.isArray(data) ? data.filter((row: { outletId?: string }) => row.outletId !== 'ARUGAM_BAY') : []
+      );
     } catch (error: any) {
       console.error('Error loading payment data:', error);
       const errorMessage = error?.response?.data?.message || error?.message || 'Failed to load sales data';

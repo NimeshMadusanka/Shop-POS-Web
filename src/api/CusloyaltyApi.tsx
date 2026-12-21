@@ -7,7 +7,7 @@ type CreateCusloyalty = {
   description: string;
   itemID?: string;
   companyID?: string;
-  outletId?: 'AHANGAMA' | 'ARUGAM_BAY' | 'combined';
+  outletId?: 'AHANGAMA' | 'HIRIKETIYA' | 'ARUGAM_BAY' | 'combined';
 };
 
 const createCusloyaltyApi = async (payload: CreateCusloyalty, boolValue: boolean) => {

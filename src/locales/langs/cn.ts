@@ -7,7 +7,7 @@
 
 const cn = {
   outlet_a: 'Ahangama',
-  outlet_b: 'Arugam Bay',
+  outlet_b: 'Hiriketiya',
   outlet_required: '需要选择门店',
   outlet_scope_violation: '不允许跨门店操作',
   combined_view: '合并视图',

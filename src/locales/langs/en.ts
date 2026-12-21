@@ -7,7 +7,7 @@
 
 const en = {
   outlet_a: 'Ahangama',
-  outlet_b: 'Arugam Bay',
+  outlet_b: 'Hiriketiya',
   outlet_required: 'Outlet is required',
   outlet_scope_violation: 'Cross-outlet action is not allowed',
   combined_view: 'Combined view',

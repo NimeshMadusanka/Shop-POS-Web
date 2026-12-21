@@ -22,7 +22,7 @@ import { PaymentMethodTotals, ReportFilter } from 'src/utils/dailyReportPdf';
 import { getLowStockStatus } from 'src/utils/groupLowStockByBrand';
 import { groupLowStockByOutletAndBrand } from 'src/utils/groupLowStockByOutletAndBrand';
 import AlignedGroupedTables from 'src/components/table/AlignedGroupedTables';
-import { OUTLETS, OutletId } from 'src/config/outlets';
+import { REPORT_OUTLETS, OutletId } from 'src/config/outlets';
 import { DISCOUNT_LEGEND } from 'src/utils/discountCalc';
 import Iconify from '../../../components/iconify';
 import Scrollbar from '../../../components/scrollbar';
@@ -295,7 +295,7 @@ export default function DailyReportPreviewDialog({
                   sections={groupLowStockByOutletAndBrand(
                     reportData.lowStockItems,
                     isCombinedOutlets
-                      ? [...OUTLETS]
+                      ? [...REPORT_OUTLETS]
                       : [((reportData.scope as OutletId) || activeOutletId)],
                     selectedBrandId
                   )}
